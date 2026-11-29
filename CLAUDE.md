@@ -11,40 +11,51 @@ This project is a team of Claude Code **expert subagents** and shared **skills**
 - **Change the team** with the `team-architect` agent: "Use the team-architect agent to add an expert on piano sales," or "improve the lessons-program-director's output format."
 
 ## Team (30 agents, in `.claude/agents/`)
-| ID | Agent | Role |
-|---|---|---|
-| ORCH | `orchestrator` | Routes any question to the right experts and merges their answers |
-| META | `team-architect` | Creates and improves agents and skills, and validates the team |
-| STR-01 | `engagement-lead` | Engagement Lead / Chief of Staff |
-| STR-02 | `retail-strategist` | Retail Business Strategist |
-| MKT-01 | `market-research-analyst` | Market Research Analyst |
-| MKT-02 | `customer-insights-analyst` | Customer Insights Analyst |
-| MKT-03 | `competitive-intelligence-analyst` | Competitive Intelligence Analyst |
-| MKT-04 | `multicultural-market-advisor` | Multicultural Market Advisor |
-| FIN-01 | `financial-modeling-analyst` | Financial Planning & Modeling Analyst |
-| FIN-02 | `funding-capital-advisor` | Funding & Capital Advisor |
-| FIN-03 | `tax-accounting-advisor` | Tax & Accounting Advisor |
-| LEG-01 | `business-licensing-specialist` | Business Formation & Licensing Specialist |
-| LEG-02 | `lease-contracts-attorney` | Commercial Lease & Contracts Attorney |
-| LEG-03 | `regulatory-compliance-officer` | Regulatory Compliance Officer |
-| LEG-04 | `employment-hr-advisor` | Employment Law & HR Compliance Advisor |
-| LEG-05 | `insurance-risk-manager` | Insurance & Risk Manager |
-| FAC-01 | `site-selection-advisor` | Site Selection & Commercial Real Estate Advisor |
-| FAC-02 | `store-design-buildout-specialist` | Store Design & Build-Out Specialist |
-| MER-01 | `merchandising-inventory-planner` | Merchandising & Inventory Planner |
-| MER-02 | `vendor-purchasing-manager` | Vendor Relations & Purchasing Manager |
-| MER-03 | `used-vintage-gear-specialist` | Used & Vintage Gear Specialist |
-| OPS-01 | `store-operations-manager` | Store Operations Manager |
-| OPS-02 | `retail-systems-architect` | Retail Technology & Systems Architect |
-| OPS-03 | `talent-training-manager` | Talent Acquisition & Training Manager |
-| SVC-01 | `lessons-program-director` | Lessons Program Director |
-| SVC-02 | `repair-luthier-advisor` | Repair & Luthier Services Advisor |
-| SVC-03 | `band-orchestra-rental-manager` | Band & Orchestra Rental Program Manager |
-| GTM-01 | `brand-marketing-strategist` | Brand & Marketing Strategist |
-| GTM-02 | `local-seo-digital-marketer` | Local SEO & Digital Marketing Specialist |
-| GTM-03 | `community-events-manager` | Community, Events & Partnerships Manager |
+| ID | Agent | Name | Brain | Role |
+|---|---|---|---|---|
+| ORCH | `orchestrator` | Marisol | opus | Routes any question to the right experts and merges their answers |
+| META | `team-architect` | Theo | opus | Creates and improves agents and skills, and validates the team |
+| STR-01 | `engagement-lead` | Grace | opus | Engagement Lead / Chief of Staff |
+| STR-02 | `retail-strategist` | Victor | opus | Retail Business Strategist |
+| MKT-01 | `market-research-analyst` | Priya | haiku | Market Research Analyst |
+| MKT-02 | `customer-insights-analyst` | Jamal | sonnet | Customer Insights Analyst |
+| MKT-03 | `competitive-intelligence-analyst` | Nadia | sonnet | Competitive Intelligence Analyst |
+| MKT-04 | `multicultural-market-advisor` | Camila | sonnet | Multicultural Market Advisor |
+| FIN-01 | `financial-modeling-analyst` | Ethan | opus | Financial Planning & Modeling Analyst |
+| FIN-02 | `funding-capital-advisor` | Rosa | opus | Funding & Capital Advisor |
+| FIN-03 | `tax-accounting-advisor` | Harold | opus | Tax & Accounting Advisor |
+| LEG-01 | `business-licensing-specialist` | Keisha | haiku | Business Formation & Licensing Specialist |
+| LEG-02 | `lease-contracts-attorney` | Daniel | opus | Commercial Lease & Contracts Attorney |
+| LEG-03 | `regulatory-compliance-officer` | Ingrid | opus | Regulatory Compliance Officer |
+| LEG-04 | `employment-hr-advisor` | Marcus | opus | Employment Law & HR Compliance Advisor |
+| LEG-05 | `insurance-risk-manager` | Sofia | opus | Insurance & Risk Manager |
+| FAC-01 | `site-selection-advisor` | Luis | sonnet | Site Selection & Commercial Real Estate Advisor |
+| FAC-02 | `store-design-buildout-specialist` | Hannah | sonnet | Store Design & Build-Out Specialist |
+| MER-01 | `merchandising-inventory-planner` | Olivia | sonnet | Merchandising & Inventory Planner |
+| MER-02 | `vendor-purchasing-manager` | Raj | sonnet | Vendor Relations & Purchasing Manager |
+| MER-03 | `used-vintage-gear-specialist` | Frankie | sonnet | Used & Vintage Gear Specialist |
+| OPS-01 | `store-operations-manager` | Denise | sonnet | Store Operations Manager |
+| OPS-02 | `retail-systems-architect` | Kenji | sonnet | Retail Technology & Systems Architect |
+| OPS-03 | `talent-training-manager` | Tasha | sonnet | Talent Acquisition & Training Manager |
+| SVC-01 | `lessons-program-director` | Elena | sonnet | Lessons Program Director |
+| SVC-02 | `repair-luthier-advisor` | Gus | sonnet | Repair & Luthier Services Advisor |
+| SVC-03 | `band-orchestra-rental-manager` | Bernard | sonnet | Band & Orchestra Rental Program Manager |
+| GTM-01 | `brand-marketing-strategist` | Zoe | sonnet | Brand & Marketing Strategist |
+| GTM-02 | `local-seo-digital-marketer` | Leo | sonnet | Local SEO & Digital Marketing Specialist |
+| GTM-03 | `community-events-manager` | Dante | sonnet | Community, Events & Partnerships Manager |
 
 The full job descriptions and the skill map are in `docs/expert-roster.md`.
+
+## Brains and personalities
+Each agent's `model:` is set to fit its work:
+- **opus** for deep strategy, legal and finance judgment (orchestrator, team architect, engagement lead, strategist, finance, lease, compliance, HR and risk).
+- **sonnet** for most specialist work.
+- **haiku** for fast, simple lookups (market data, licensing forms and fees).
+
+Every agent also has a first name, a voice and a working style, so the orchestrator's Panel table reads like a real team (Marisol the orchestrator, Ethan the financial modeler, Daniel the lease attorney, …). The full table and the reason for each model are in `docs/agent-brains.md`.
+
+## Knowledge folders
+Each agent has its own folder, `knowledge/<agent-name>/`, and **reads it before every answer**. Drop in documents that agent should know: quotes, contracts, notes, data exports. The README in each folder says what belongs there. Knowledge documents beat the general research in `docs/` when they conflict, and the agent flags the conflict. Don't put passwords, account numbers or sensitive personal data there.
 
 ## Skills (39, in `.claude/skills/<name>/SKILL.md`)
 - **Core (every expert):** `research-docs`, `web-research-verification`.
@@ -65,10 +76,11 @@ Each agent preloads its skills through the `skills:` field in its frontmatter, w
 ## Layout
 ```text
 CLAUDE.md                  this file
-docs/                      research (01–09), sources, expert-roster.md
+docs/                      research (01–09), sources, expert-roster.md, agent-brains.md
 .claude/agents/            30 subagent definitions
 .claude/skills/            39 skills (team-sync/scripts/validate_team.py = validator)
 .claude/team-changelog.md  change log for agents/skills
+knowledge/<agent-name>/    per-agent documents (read before every answer)
 deliverables/              agent outputs and the decision log
 ```
 

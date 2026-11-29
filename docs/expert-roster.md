@@ -9,6 +9,7 @@ This roster lists the expert agents a consultant would want for planning and lau
 - **ID** (e.g. `FIN-01`) is the roster identifier. **Agent** is the subagent name and file (`.claude/agents/<agent>.md`).
 - **Key docs** lists the research files each agent loads first (numbers match `docs/NN-*.md`).
 - Skills are listed per agent in Part 1 and per skill in Part 2 (the *Used by* column). Both lists are generated from the agents' `skills:` frontmatter.
+- Each agent's model ("brain"), first name and personality are listed in [agent-brains.md](agent-brains.md). Each agent's own documents live in `knowledge/<agent-name>/`.
 - Ask the **`orchestrator`** any question. It assembles the right panel of experts and returns one combined answer. `engagement-lead` (STR-01) manages the overall plan and decision log.
 
 ## Part 1: Agents

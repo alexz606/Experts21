@@ -17,6 +17,8 @@ Keep the team's single source of truth consistent.
 | `.claude/skills/*/SKILL.md` | Skill definitions, including their "Used by" lines |
 | `.claude/skills/expert-routing/SKILL.md` | Routing table listing every agent |
 | `docs/expert-roster.md` | Human-readable roster and skill map |
+| `docs/agent-brains.md` | Model, first name, voice and working style per agent |
+| `knowledge/<agent-name>/README.md` | Per-agent knowledge folder (read before every answer) |
 | `CLAUDE.md` | Team overview table |
 | `.claude/team-changelog.md` | Change log |
 
@@ -33,7 +35,9 @@ It checks:
 - every skill's "Used by" line matches the agents that actually list it
 - every skill is used by at least one agent
 - the total agent count is between 10 and 50
-- every agent appears in the routing table, `CLAUDE.md` and `docs/expert-roster.md`
+- every agent appears in the routing table, `CLAUDE.md`, `docs/expert-roster.md` and `docs/agent-brains.md`
+- every agent has a valid `model:`, a knowledge folder with a README, and an instruction to read that folder
+- no two agents share a first name
 
 Fix every ERROR. Review the WARNINGs.
 

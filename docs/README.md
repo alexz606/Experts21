@@ -18,6 +18,7 @@ Research gathered on **2026-11-29** about opening an independent musical instrum
 | — | Sources | [sources.md](sources.md) | Every URL the research relied on. |
 | — | Expert roster | [expert-roster.md](expert-roster.md) | Which expert agents to build, what each one does, and which skills they share. |
 | — | How to talk to your experts | [how-to-talk-to-your-experts.md](how-to-talk-to-your-experts.md) | Example prompts for the orchestrator, a single expert and the whole team. |
+| — | Agent brains & personalities | [agent-brains.md](agent-brains.md) | Each agent's model and the reason for it, plus its first name, voice and working style. |
 
 ## Summary
 

@@ -16,6 +16,10 @@ SKILLS_DIR = os.path.join(ROOT, ".claude", "skills")
 ROUTING = os.path.join(SKILLS_DIR, "expert-routing", "SKILL.md")
 ROSTER = os.path.join(ROOT, "docs", "expert-roster.md")
 CLAUDE_MD = os.path.join(ROOT, "CLAUDE.md")
+BRAINS = os.path.join(ROOT, "docs", "agent-brains.md")
+KNOWLEDGE = os.path.join(ROOT, "knowledge")
+MODELS = {"opus", "sonnet", "haiku", "fable", "inherit"}
+FIRST_RE = re.compile(r"you go by \*\*([^*]+)\*\*")
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 COLORS = {"red", "blue", "green", "yellow", "purple", "orange", "pink", "cyan"}
 NON_EXPERTS = {"orchestrator", "team-architect"}
@@ -153,7 +157,20 @@ for fn in sorted(os.listdir(AGENTS_DIR)):
                 err(f"agent '{name}': missing core skill '{core}'")
     if not body.strip():
         err(f"agent '{name}': empty system prompt body")
-    agents[name] = {"tools": tools, "skills": sk}
+    model = str(fm.get("model", "")).strip()
+    if not model:
+        err(f"agent '{name}': missing model")
+    elif model not in MODELS and not model.startswith("claude-"):
+        err(f"agent '{name}': unknown model '{model}'")
+    if not os.path.isfile(os.path.join(KNOWLEDGE, name, "README.md")):
+        err(f"agent '{name}': missing knowledge/{name}/README.md")
+    if f"knowledge/{name}/" not in body:
+        err(f"agent '{name}': prompt does not tell it to read knowledge/{name}/")
+    fmatch = FIRST_RE.search(body)
+    first = fmatch.group(1).strip() if fmatch else None
+    if not first:
+        err(f"agent '{name}': no personality first name ('you go by **Name**')")
+    agents[name] = {"tools": tools, "skills": sk, "model": model, "first": first}
 
 # ---- cross checks ----
 n = len(agents)
@@ -190,9 +207,17 @@ must_mention(ROUTING, "expert-routing table", experts)
 must_mention(os.path.join(AGENTS_DIR, "orchestrator.md"), "orchestrator roster", experts)
 must_mention(CLAUDE_MD, "CLAUDE.md", list(agents))
 must_mention(ROSTER, "docs/expert-roster.md", list(agents))
+must_mention(BRAINS, "docs/agent-brains.md", list(agents))
+firsts = [a["first"] for a in agents.values() if a["first"]]
+for f in sorted(set(firsts)):
+    if firsts.count(f) > 1:
+        err(f"first name '{f}' is used by more than one agent")
+models = {}
+for a in agents.values():
+    models[a["model"]] = models.get(a["model"], 0) + 1
 
 # ---- report ----
-print(f"Agents: {n}  |  Skills: {len(skills)}")
+print(f"Agents: {n}  |  Skills: {len(skills)}  |  Models: {dict(sorted(models.items()))}")
 for w in warnings:
     print("WARNING:", w)
 for e in errors:
