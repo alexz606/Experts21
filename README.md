@@ -1,3 +1,7 @@
 # Experts21
 
-See [docs/](docs/README.md) for Fort Lauderdale music store research (context for the expert agents).
+A team of Claude Code expert agents and skills advising on opening a music store in Fort Lauderdale, FL.
+
+- [CLAUDE.md](CLAUDE.md): how the team works and how to use it
+- [docs/](docs/README.md): research and the [expert roster](docs/expert-roster.md)
+- `.claude/agents/`, `.claude/skills/`: agent and skill definitions
