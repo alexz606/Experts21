@@ -16,6 +16,7 @@ Research gathered on **2026-11-29** about opening an independent musical instrum
 | 8 | Marketing | [08-marketing.md](08-marketing.md) | How do we get and keep customers? |
 | 9 | Risks | [09-risks.md](09-risks.md) | What could sink the business, and how do we reduce it? |
 | — | Sources | [sources.md](sources.md) | Every URL the research relied on. |
+| — | Expert roster | [expert-roster.md](expert-roster.md) | Which expert agents to build, what each one does, and which skills they share. |
 
 ## Summary
 
