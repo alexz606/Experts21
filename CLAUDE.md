@@ -8,6 +8,7 @@ This project is a team of Claude Code **expert subagents** and shared **skills**
   - **Main conversation:** when that happens, run each brief with the named expert subagent (in parallel where independent), send the results back to the orchestrator (SendMessage), and pass on its final combined answer.
 - **Ask one expert directly** when the question clearly belongs to one domain: `@agent-lease-contracts-attorney review this LOI`, or "Use the financial-modeling-analyst agent to …".
 - **Use a skill directly** as a slash command, e.g. `/financial-modeling`, `/compliance-checklist`, `/competitor-profiling`.
+- **In a browser:** the web app in `web/` (deployed on Netlify) has a sidebar of every agent and an "Ask the whole team" mode. It rebuilds from `.claude/`, `knowledge/` and `docs/` on every push to `main`. See `web/README.md`.
 - **Change the team** with the `team-architect` agent: "Use the team-architect agent to add an expert on piano sales," or "improve the lessons-program-director's output format."
 
 ## Team (30 agents, in `.claude/agents/`)
@@ -82,6 +83,8 @@ docs/                      research (01–09), sources, expert-roster.md, agent-
 .claude/team-changelog.md  change log for agents/skills
 knowledge/<agent-name>/    per-agent documents (read before every answer)
 deliverables/              agent outputs and the decision log
+web/                       React chat app + Netlify Functions (see web/README.md)
+netlify.toml               Netlify build settings for web/
 ```
 
 ## Maintaining the team

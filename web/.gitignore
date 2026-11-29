@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.netlify/
+# generated at build time from the repository by scripts/build-data.mjs
+src/generated/
+netlify/lib/generated/

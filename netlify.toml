@@ -1,0 +1,15 @@
+# Netlify builds the Experts21 web app from the web/ folder.
+# No extra settings are needed in the Netlify UI. The only thing you must add
+# is the ANTHROPIC_API_KEY environment variable (see web/README.md).
+
+[build]
+  base = "web"               # paths below are relative to web/
+  command = "npm run build"  # reads .claude/agents, .claude/skills, knowledge/ and docs/ from the repo, then builds
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"   # chat, route and synthesize, served at /api/*
+  node_bundler = "esbuild"
