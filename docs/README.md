@@ -17,6 +17,7 @@ Research gathered on **2026-11-29** about opening an independent musical instrum
 | 9 | Risks | [09-risks.md](09-risks.md) | What could sink the business, and how do we reduce it? |
 | — | Sources | [sources.md](sources.md) | Every URL the research relied on. |
 | — | Expert roster | [expert-roster.md](expert-roster.md) | Which expert agents to build, what each one does, and which skills they share. |
+| — | How to talk to your experts | [how-to-talk-to-your-experts.md](how-to-talk-to-your-experts.md) | Example prompts for the orchestrator, a single expert and the whole team. |
 
 ## Summary
 
